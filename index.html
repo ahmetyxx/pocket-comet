@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a tiny astronaut and preview a matching book cover and four coloring pages. Compare sample print files and estimate the fees for a small run.">
+<title>Pocket Comet • A personalized coloring book proof</title>
+<meta name="theme-color" content="#fffaf0">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="shell nav"><div class="brand"><img width="42" height="42" src="mark.svg" alt="">Pocket Comet</div>
+<nav><a href="#notes">Print checks</a><a href="#fees">Cost model <span>↘</span></a></nav></div></header>
+<main>
+<section class="shell studio" aria-labelledby="title">
+ <div class="intro">
+ <div class="tag"><i></i>COLORING BOOK STUDIO</div>
+ <h1 id="title">Who will take <br>the <em>star</em> home?</h1>
+ <p>Choose an astronaut. Watch the character and their name change across the cover and all four illustrations.</p>
+ </div>
+ <div class="picker" role="group" aria-label="Choose an edition">
+ <button class="edition" type="button" data-key="fox" aria-pressed="true">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle r="24" cx="24" cy="24" fill="#ffe3ba"/><path d="M6 29L9 8Q13 8 19 15Q24 13 29 15Q37 7 39 8L42 29Q25 47 6 29Z" fill="#fb7854"/><path d="M6 29Q15 23 24 32Q33 23 42 29Q24 49 6 29Z" fill="#fffaf0"/><path d="M16 23v1M32 23v1M23 29h2" stroke-width="3.7" stroke="#172a42" stroke-linecap="round"/></svg>
+  <span>Mia<small>Space fox</small></span>
+ </button>
+ <button class="edition" type="button" data-key="bunny" aria-pressed="false">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle r="24" cx="24" cy="24" fill="#96e6d6"/><g fill="#fffaea"><rect x="13" y="4" width="9" height="22" rx="5" transform="rotate(-10 18 15)"/><rect x="26" y="4" width="9" height="22" rx="5" transform="rotate(10 30 15)"/><ellipse cx="24" cy="29" rx="17" ry="13"/></g><path d="M16 26v1M32 26v1M23 31h2" stroke-width="3.7" stroke="#172a42" stroke-linecap="round"/></svg>
+  <span>Leo<small>Moon bunny</small></span>
+ </button>
+ </div>
+ <div class="view">
+  <div class="paper">
+   <div class="books">
+    <div class="cover"><img id="front" alt="Mia and the Lost Star, front cover" src="sample/fox-wrap.webp"></div>
+    <img id="inside" alt="A visitor in the garden. Mia meets a fallen star." width="612" height="792" src="sample/fox-1.webp">
+   </div>
+   <div class="turn">
+    <button id="prev" aria-label="Previous illustration">←</button>
+    <span aria-live="polite" id="count">Mia &nbsp; 1 of 4</span>
+    <button id="next" aria-label="Next illustration">→</button>
+   </div>
+  </div>
+ </div>
+ <div class="take">
+  <div class="links">
+   <a class="primary" id="pages" href="sample/fox-story.pdf" download="mia-interior.pdf"><span>↓</span> Interior PDF</a>
+   <a id="jacket" href="sample/fox-cover.pdf" download="mia-cover.pdf"><span>↓</span> Cover PDF</a>
+  </div>
+  <p>Two fictional editions. No account, uploads or orders.</p>
+ </div>
+</section>
+<section id="notes"><div class="shell lower">
+ <div class="desc"><div class="tag"><i></i>BOOK ASSEMBLY</div>
+ <h2>Five files, one story</h2>
+ <p>One wraparound cover and four individual illustrations arrived in a different order in this test. The assembler sorted them by page number and added a blank back to each drawing.</p>
+ <ul><li><b>Interior</b> · 8 US Letter pages, 8.5 × 11 in</li>
+ <li><b>Cover</b> · 17.25 × 11.25 in, 0.125 in bleed</li>
+ <li><b>Binding</b> · Saddle stitch, no spine width</li></ul>
+ </div>
+ <div class="panel">
+  <div class="tiny">LOCAL PDF TESTS &nbsp;/&nbsp; BOTH EDITIONS</div>
+  <dl>
+  <div><dt>Correct pages, shuffled</dt><dd>Reordered</dd></div>
+  <div><dt>Missing or duplicate page</dt><dd>Blocked</dd></div>
+  <div><dt>Page from the other book</dt><dd>Blocked</dd></div>
+  <div><dt>Wrong size or changed file</dt><dd>Blocked</dd></div>
+  <div><dt>Embedded fonts and margins</dt><dd>Passed</dd></div>
+  </dl>
+  <p>Tests ran on sample files. A real order needs the printer’s exact template and a separate validation in the printer’s sandbox.</p>
+ </div>
+</div></section>
+<section class="shell lower" id="fees">
+ <div class="desc"><div class="tag"><i></i>SMALL RUNS</div>
+ <h2>What does each order add?</h2>
+ <p>Try a monthly volume. The estimate includes one Customily plan, an item fee and Lulu fulfillment. It assumes one unique book per order, USD billing and no other sales this month.</p>
+ <p>Budget separately for Shopify, hosting, payment processing, print, postage, tax, maintenance and artwork.</p>
+ </div>
+ <div class="panel money">
+ <label for="qty">Orders per month <output for="qty" id="qLabel">25</output></label>
+ <input type="range" min="1" max="100" value="25" id="qty">
+ <dl>
+ <div><dt><a href="https://www.customily.com/pricing" rel="noreferrer">Customily</a> plan + items</dt><dd id="sub">$74.00</dd></div>
+ <div><dt><a href="https://help.api.lulu.com/en/support/solutions/articles/64000265990-per-order-fulfillment-fee" rel="noreferrer">Lulu fulfillment</a></dt><dd id="fulfill">$18.75</dd></div>
+ <div><dt>Monthly subtotal</dt><dd id="total">$92.75</dd></div>
+ </dl>
+ <div class="sum">Per order <output for="qty" id="per">$3.71</output></div>
+ <p>Based on published fees in December 2026. Confirm your plan and <a href="https://developers.lulu.com/price-calculator" rel="noreferrer">print costs</a> before setting prices.</p>
+ </div>
+</section>
+</main>
+<footer><div class="shell"><p>Pocket Comet · Independent print demo by ahmetyxx with AI assistance.</p><p>Vector artwork and PDFs generated locally. No store or print service is connected.</p></div></footer>
+</body></html>
